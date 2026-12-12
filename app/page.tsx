@@ -67,8 +67,9 @@ export default function Home() {
   const go = (section: Section) => {
     setActive(section);
     if (section !== "home") {
-      const el = document.getElementById(section);
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => {
+        document.getElementById("chess-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
