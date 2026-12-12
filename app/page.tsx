@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ChessWorkspace from "@/components/ChessWorkspace";
 import {
   ArrowDownRight, ArrowUpRight, Bell, ChevronDown, ChevronRight,
@@ -52,6 +52,11 @@ const navItems = [
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    }
+  }, []);
   const [dark, setDark] = useState(true);
   const [active, setActive] = useState<Section>("home");
   const [menuOpen, setMenuOpen] = useState(false);
