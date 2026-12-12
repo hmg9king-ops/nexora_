@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ChessWorkspace from "@/components/ChessWorkspace";
 import {
   ArrowDownRight, ArrowUpRight, Bell, ChevronDown, ChevronRight,
   CircleHelp, Compass, Crown, Flame, Globe2, LayoutDashboard,
@@ -206,6 +207,8 @@ export default function Home() {
               </button>
             </div>
           </section>
+
+          {active !== "home" && <ChessWorkspace mode={active} lang={lang} />}
 
           <section className="bottom-grid">
             <article className="activity-card">
